@@ -37,3 +37,7 @@ function Header() {
         ) : null}
       </nav>
     </header>
+  )
+}
+
+export { Header }
