@@ -1,25 +1,25 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
-import { usuarioService } from '../services/usuarioService'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
+import { useAuth } from '../context/AuthContext'
 
 function CadastroForm() {
+  const navigate = useNavigate()
+  const { cadastrar } = useAuth()
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [confirmarSenha, setConfirmarSenha] = useState('')
   const [aceiteTermos, setAceiteTermos] = useState(false)
   const [erro, setErro] = useState('')
-  const [mensagem, setMensagem] = useState('')
   const [enviando, setEnviando] = useState(false)
 
   async function aoSubmeter(event) {
     event.preventDefault()
     setErro('')
-    setMensagem('')
 
     if (!nome) {
       setErro('Informe seu nome.')
@@ -57,9 +57,10 @@ function CadastroForm() {
     }
 
     setEnviando(true)
+
     try {
-      const novoUsuario = await usuarioService.criar({ nome, email, senha })
-      setMensagem(`Conta criada! Bem-vindo, ${novoUsuario.nome}!`)
+      await cadastrar({ nome, email, senha })
+      navigate('/dashboard')
     } catch (e) {
       setErro(e.message)
     } finally {
@@ -124,12 +125,6 @@ function CadastroForm() {
         {erro && (
           <p role="alert" className="text-danger text-sm">
             {erro}
-          </p>
-        )}
-
-        {mensagem && (
-          <p role="status" className="text-on-surface text-sm font-semibold">
-            {mensagem}
           </p>
         )}
 
