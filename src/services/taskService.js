@@ -1,4 +1,4 @@
-import { delay, readCollection } from './mockStorage'
+import { delay, generateId, readCollection, writeCollection } from './mockStorage'
 
 const COLECAO = 'tasks'
 
@@ -48,6 +48,7 @@ const tasksFixture = [
         concluidoEm: '2026-01-03T11:00:00.000Z',
     },
 ]
+
 function getAll() {
     return readCollection(COLECAO, tasksFixture)
 }
@@ -57,8 +58,24 @@ async function listarPorUsuario(usuarioId) {
     return getAll().filter((task) => task.usuarioId === usuarioId)
 }
 
+async function criar(dados) {
+    await delay(400)
+    const agora = new Date().toISOString()
+    const novaTask = {
+        ...dados,
+        id: generateId('task'),
+        status: 'pendente',
+        criadoEm: agora,
+        atualizadoEm: agora,
+        concluidoEm: null,
+    }
+    writeCollection(COLECAO, [novaTask, ...getAll()])
+    return novaTask
+}
+
 const taskService = {
     listarPorUsuario,
+    criar,
 }
 
 export { taskService }
