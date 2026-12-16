@@ -7,9 +7,11 @@ import { useAuth } from '../context/AuthContext'
 function DashboardPage() {
     const { usuario, carregando, logout } = useAuth()
     const navigate = useNavigate()
+
     if (carregando) {
         return <p className="flex-1 text-center text-on-surface-muted p-6">Carregando...</p>
     }
+
     if (!usuario) {
         return (
             <div className="flex-1 flex items-center justify-center px-4">
@@ -22,11 +24,14 @@ function DashboardPage() {
             </div>
         )
     }
+
     const primeiroNome = usuario.nome.split(' ')[0]
+
     function sair() {
         logout()
         navigate('/login')
     }
+
     return (
         <div className="flex-1 flex items-center justify-center px-4 py-6">
             <Card className="w-full max-w-narrow flex flex-col items-center gap-4 text-center">
@@ -35,12 +40,12 @@ function DashboardPage() {
                     Você entrou como <strong>{usuario.email}</strong>. Recarregue a página: a sessão
                     continua.
                 </p>
-                <Button variant="secondary" onClick={sair}></Button>
-                Sair
-            </Button>
-        </Card> 
-    </div > 
-  )
+                <Button variant="secondary" onClick={sair}>
+                    Sair
+                </Button>
+            </Card>
+        </div>
+    )
 }
 
 export { DashboardPage }

@@ -9,21 +9,23 @@ const ITENS = [
 ]
 
 const ITEM =
-    'flex flex-col items-center gap-0.5 p-2 rounded-sm cursor-pointer md:flex-row md:justify-start md:gap-3 
-md: px - 3 md: py - 2.5' 
+    'flex flex-col items-center gap-0.5 p-2 rounded-sm cursor-pointer ' +
+    'md:flex-row md:justify-start md:gap-3 md:px-3 md:py-2.5'
+
+const NAV =
+    'fixed bottom-0 left-0 right-0 z-50 flex items-center p-2 bg-surface border-t border-outline shadow-md ' +
+    'md:static md:flex-col md:items-stretch md:w-[220px] md:min-h-screen md:px-4 md:py-6 md:gap-6 ' +
+    'md:border-t-0 md:border-r md:shadow-none'
 
 function Sidebar() {
     const { logout } = useAuth()
+
     function aoSair() {
         logout()
     }
+
     return (
-        <nav
-            className="fixed bottom-0 left-0 right-0 z-50 flex items-center p-2 bg-surface border-t border
-outline shadow-md md:static md:flex-col md:items-stretch md:w-[220px] md:min-h-screen md:px-4 
-md:py-6 md:gap-6 md:border-t-0 md:border-r md:shadow-none"
-            aria-label="Navegação principal"
-        >
+        <nav className={NAV} aria-label="Navegação principal">
             <Link to="/" className="hidden md:block font-display font-bold text-lg text-primary">
                 ToDo List
             </Link>
