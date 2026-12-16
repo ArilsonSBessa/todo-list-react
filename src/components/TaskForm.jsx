@@ -15,15 +15,19 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
     const [erro, setErro] = useState('')
     const [enviando, setEnviando] = useState(false)
     const idBase = useId()
+
     async function aoSubmeter(event) {
         event.preventDefault()
         setErro('')
+
         if (!titulo.trim()) {
             setErro('Informe o título da tarefa.')
             return
         }
+
         const dados = { titulo: titulo.trim(), prioridade, prazo: prazo || null }
         setEnviando(true)
+
         try {
             if (editando) {
                 await taskService.atualizar(tarefaEmEdicao.id, dados)
@@ -40,6 +44,7 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
             setEnviando(false)
         }
     }
+
     return (
         <form onSubmit={aoSubmeter} className="flex flex-col gap-4" noValidate>
             <Input
@@ -49,6 +54,7 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
                 value={titulo}
                 onChange={(event) => setTitulo(event.target.value)}
             />
+
             <div className="flex flex-col gap-4 md:flex-row md:*:flex-1">
                 <Select
                     label="Prioridade"
@@ -61,6 +67,7 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
                     <option value="alta">Alta</option>
                     <option value="urgente">Urgente</option>
                 </Select>
+
                 <Input
                     label="Prazo (opcional)"
                     id={`${idBase}-prazo`}
@@ -69,19 +76,20 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
                     onChange={(event) => setPrazo(event.target.value)}
                 />
             </div>
+
             {erro ? (
                 <p role="alert" className="text-danger text-sm">
-                    )
-}
                     {erro}
                 </p>
             ) : null}
+
             <div className="flex justify-end gap-3">
                 {aoCancelar ? (
                     <Button type="button" variant="ghost" onClick={aoCancelar}>
                         Cancelar
                     </Button>
                 ) : null}
+
                 <Button type="submit" variant="primary" disabled={enviando}>
                     {enviando ? 'Salvando...' : editando ? 'Salvar alterações' : '+ Adicionar tarefa'}
                 </Button>
@@ -89,4 +97,5 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
         </form>
     )
 }
+
 export { TaskForm }
